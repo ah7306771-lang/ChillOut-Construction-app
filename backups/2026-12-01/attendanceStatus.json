@@ -1,14 +1,12 @@
 {
   "ok": true,
-  "date": "2026-10-31",
-  "updatedAt": "2026-10-31T02:30:44.392953+00:00",
+  "date": "2026-12-01",
+  "updatedAt": "2026-12-01T11:57:10.114311+00:00",
   "absent": [
     "أحمد مفرح",
     "محمود كارم",
-    "مني محمد",
     "شهد خالد",
     "سيد كارم",
-    "محمود رجب",
     "صبري يحي",
     "بكر",
     "عماد",
@@ -17,21 +15,39 @@
     "محمد عويس",
     "YOSRY"
   ],
-  "late": [],
-  "dashboardRows": [],
+  "late": [
+    {
+      "name": "مني محمد",
+      "time": "10:15:55",
+      "official": "10:00",
+      "minutes": 15
+    }
+  ],
+  "dashboardRows": [
+    {
+      "name": "مني محمد",
+      "type": "حضور",
+      "date": "2026-12-01",
+      "time": "10:15:55",
+      "lat": "30.0077652",
+      "lng": "30.9830197",
+      "map": "https://maps.google.com/?q=30.0077652,30.9830197",
+      "device": ""
+    }
+  ],
   "dashboardRequestRows": [
     {
-      "id": "mvqf6pq9-z1zqyl",
-      "name": "محمود كارم",
+      "id": "mx4cji0a-j5m4nw",
+      "name": "أحمد مفرح",
       "type": "إجازة",
-      "date": "2026-10-27",
+      "date": "2026-12-01",
       "from": "",
       "to": "",
-      "reason": "[بدون مرتب]",
+      "reason": "[عارضة] ظروف خاصه بالبيت",
       "status": "موافق",
-      "submittedAt": "2026-10-27T08:24:50.000Z",
-      "leaveFrom": "2026-10-27",
-      "leaveTo": "2026-10-31"
+      "submittedAt": "2026-12-01T06:59:17.000Z",
+      "leaveFrom": "2026-12-01",
+      "leaveTo": "2026-12-01"
     }
   ],
   "dashboardOfficialOut": {
@@ -40,9 +56,8 @@
     "سيد كارم": "17:00",
     "شهد خالد": "17:00",
     "صبري يحي": "16:00",
-    "محمود رجب": "17:00",
     "محمود كارم": "17:00",
-    "مني محمد": "17:00"
+    "مني محمد": "16:00"
   },
   "pendingRequestsCount": 0,
   "employees": [
@@ -74,12 +89,6 @@
       "name": "سيد كارم",
       "pass": "15",
       "hiddenIcons": "loginDashboardBtn,loginBellBtn,loginAbsentBtn,loginLateBtn,loginChecksBtn,loginPartiesBtn,loginOverdueBtn,loginLastPricesBtn,openTafweedMenuBtn,openFormsMenuBtn,openAttendanceDashboardBtn,openAttendanceApprovalsBtn,openAppBtn,openGeneralBtn,openChecksBtn,openOrderBtn,openQuoteBtn,openLeaveBtn,openPermissionBtn,openCustodyBtn,homeSettingsBtn,openEmployeeManageTileBtn,openIconManageTileBtn",
-      "birthday": ""
-    },
-    {
-      "name": "محمود رجب",
-      "pass": "16",
-      "hiddenIcons": "loginDashboardBtn,loginBellBtn,loginAbsentBtn,loginLateBtn,loginChecksBtn,loginPartiesBtn,loginOverdueBtn,loginInstallmentsBtn,loginLastPricesBtn,openTafweedMenuBtn,openFormsMenuBtn,openAttendanceBtn,openAttendanceDashboardBtn,openAttendanceApprovalsBtn,openAppBtn,openGeneralBtn,openChecksBtn,openOrderBtn,openQuoteBtn,openLeaveBtn,openPermissionBtn,openCustodyBtn,homeSettingsBtn,openEmployeeManageTileBtn,openIconManageTileBtn",
       "birthday": ""
     },
     {
