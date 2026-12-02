@@ -1,34 +1,92 @@
 {
   "ok": true,
-  "date": "2026-11-01",
-  "updatedAt": "2026-11-01T01:31:33.874609+00:00",
+  "date": "2026-12-02",
+  "updatedAt": "2026-12-02T10:40:47.112412+00:00",
   "absent": [
-    "أحمد مفرح",
     "محمود كارم",
-    "مني محمد",
-    "شهد خالد",
     "سيد كارم",
-    "محمود رجب",
-    "صبري يحي",
     "بكر",
     "عماد",
-    "محمود شعبان",
-    "25",
     "محمد عويس",
-    "YOSRY"
+    "YOSRY",
+    "صباح معوض",
+    "محمود شعبان"
   ],
-  "late": [],
-  "dashboardRows": [],
-  "dashboardRequestRows": [],
+  "late": [
+    {
+      "name": "أحمد مفرح",
+      "time": "08:57:36",
+      "official": "08:30",
+      "minutes": 27
+    },
+    {
+      "name": "مني محمد",
+      "time": "10:07:42",
+      "official": "10:00",
+      "minutes": 7
+    },
+    {
+      "name": "صبري يحي",
+      "time": "09:15:48",
+      "official": "08:30",
+      "minutes": 45
+    }
+  ],
+  "dashboardRows": [
+    {
+      "name": "أحمد مفرح",
+      "type": "حضور",
+      "date": "2026-12-02",
+      "time": "08:57:36",
+      "lat": "30.0187867",
+      "lng": "31.007865",
+      "map": "https://maps.google.com/?q=30.0187867,31.007865",
+      "device": ""
+    },
+    {
+      "name": "صبري يحي",
+      "type": "حضور",
+      "date": "2026-12-02",
+      "time": "09:15:48",
+      "lat": "29.9984443",
+      "lng": "31.0502673",
+      "map": "https://maps.google.com/?q=29.9984443,31.0502673",
+      "device": ""
+    },
+    {
+      "name": "مني محمد",
+      "type": "حضور",
+      "date": "2026-12-02",
+      "time": "10:07:42",
+      "lat": "30.0075216",
+      "lng": "30.9835264",
+      "map": "https://maps.google.com/?q=30.0075216,30.9835264",
+      "device": ""
+    }
+  ],
+  "dashboardRequestRows": [
+    {
+      "id": "mx5rxf1m-7gqwem",
+      "name": "أحمد مفرح",
+      "type": "إذن",
+      "date": "2026-12-02",
+      "from": "",
+      "to": "",
+      "reason": "",
+      "status": "موافق",
+      "submittedAt": "2026-12-02T06:57:46.000Z",
+      "leaveFrom": "",
+      "leaveTo": ""
+    }
+  ],
   "dashboardOfficialOut": {
     "أحمد مفرح": "16:00",
     "بكر": "16:00",
     "سيد كارم": "17:00",
-    "شهد خالد": "17:00",
+    "صباح معوض": "17:00",
     "صبري يحي": "16:00",
-    "محمود رجب": "17:00",
     "محمود كارم": "17:00",
-    "مني محمد": "17:00"
+    "مني محمد": "16:00"
   },
   "pendingRequestsCount": 0,
   "employees": [
@@ -51,21 +109,9 @@
       "birthday": ""
     },
     {
-      "name": "شهد خالد",
-      "pass": "14",
-      "hiddenIcons": "loginDashboardBtn,loginBellBtn,loginAbsentBtn,loginLateBtn,loginChecksBtn,loginPartiesBtn,loginOverdueBtn,loginLastPricesBtn,openTafweedMenuBtn,openFormsMenuBtn,openAttendanceDashboardBtn,openAttendanceApprovalsBtn,openAppBtn,openGeneralBtn,openChecksBtn,openOrderBtn,openQuoteBtn,openLeaveBtn,openPermissionBtn,openCustodyBtn,homeSettingsBtn,openEmployeeManageTileBtn,openIconManageTileBtn",
-      "birthday": ""
-    },
-    {
       "name": "سيد كارم",
       "pass": "15",
       "hiddenIcons": "loginDashboardBtn,loginBellBtn,loginAbsentBtn,loginLateBtn,loginChecksBtn,loginPartiesBtn,loginOverdueBtn,loginLastPricesBtn,openTafweedMenuBtn,openFormsMenuBtn,openAttendanceDashboardBtn,openAttendanceApprovalsBtn,openAppBtn,openGeneralBtn,openChecksBtn,openOrderBtn,openQuoteBtn,openLeaveBtn,openPermissionBtn,openCustodyBtn,homeSettingsBtn,openEmployeeManageTileBtn,openIconManageTileBtn",
-      "birthday": ""
-    },
-    {
-      "name": "محمود رجب",
-      "pass": "16",
-      "hiddenIcons": "loginDashboardBtn,loginBellBtn,loginAbsentBtn,loginLateBtn,loginChecksBtn,loginPartiesBtn,loginOverdueBtn,loginInstallmentsBtn,loginLastPricesBtn,openTafweedMenuBtn,openFormsMenuBtn,openAttendanceBtn,openAttendanceDashboardBtn,openAttendanceApprovalsBtn,openAppBtn,openGeneralBtn,openChecksBtn,openOrderBtn,openQuoteBtn,openLeaveBtn,openPermissionBtn,openCustodyBtn,homeSettingsBtn,openEmployeeManageTileBtn,openIconManageTileBtn",
       "birthday": ""
     },
     {
@@ -87,18 +133,6 @@
       "birthday": "2026-10-01"
     },
     {
-      "name": "محمود شعبان",
-      "pass": "20",
-      "hiddenIcons": "",
-      "birthday": "1999-06-24"
-    },
-    {
-      "name": "25",
-      "pass": "25",
-      "hiddenIcons": "",
-      "birthday": ""
-    },
-    {
       "name": "محمد عويس",
       "pass": "22",
       "hiddenIcons": "",
@@ -109,6 +143,18 @@
       "pass": "25",
       "hiddenIcons": "",
       "birthday": ""
+    },
+    {
+      "name": "صباح معوض",
+      "pass": "14",
+      "hiddenIcons": "loginDashboardBtn,loginBellBtn,loginAbsentBtn,loginLateBtn,loginChecksBtn,loginPartiesBtn,loginOverdueBtn,loginLastPricesBtn,openTafweedMenuBtn,openFormsMenuBtn,openAttendanceDashboardBtn,openAttendanceApprovalsBtn,openAppBtn,openGeneralBtn,openChecksBtn,openOrderBtn,openQuoteBtn,openLeaveBtn,openPermissionBtn,openCustodyBtn,homeSettingsBtn,openEmployeeManageTileBtn,openIconManageTileBtn",
+      "birthday": ""
+    },
+    {
+      "name": "محمود شعبان",
+      "pass": "20",
+      "hiddenIcons": "",
+      "birthday": "1999-06-24"
     }
   ]
 }
