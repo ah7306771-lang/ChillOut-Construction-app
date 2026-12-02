@@ -3273,7 +3273,7 @@
     "saleOrderNo": 104,
     "paymentMethod": "",
     "lastInvoiceDate": null,
-    "actualWeight": 0
+    "actualWeight": 4.78
   },
   {
     "client": "ويكادي",
@@ -3282,7 +3282,7 @@
     "saleOrderNo": 104,
     "paymentMethod": "",
     "lastInvoiceDate": null,
-    "actualWeight": 0
+    "actualWeight": 6.275
   },
   {
     "client": "ويكادي",
@@ -3291,7 +3291,7 @@
     "saleOrderNo": 104,
     "paymentMethod": "",
     "lastInvoiceDate": null,
-    "actualWeight": 0
+    "actualWeight": 9.91
   },
   {
     "client": "ويكادي",
@@ -3300,7 +3300,7 @@
     "saleOrderNo": 104,
     "paymentMethod": "",
     "lastInvoiceDate": null,
-    "actualWeight": 0
+    "actualWeight": 34.82
   },
   {
     "client": "ويكادي",
@@ -3309,7 +3309,16 @@
     "saleOrderNo": 104,
     "paymentMethod": "",
     "lastInvoiceDate": null,
-    "actualWeight": 0
+    "actualWeight": 25.81
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 0,
+    "lastSellPrice": 0,
+    "saleOrderNo": 104,
+    "paymentMethod": "",
+    "lastInvoiceDate": null,
+    "actualWeight": 15.69
   },
   {
     "client": "ويكادي",
@@ -3373,5 +3382,32 @@
     "paymentMethod": "",
     "lastInvoiceDate": null,
     "actualWeight": 20.1
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 0,
+    "lastSellPrice": 0,
+    "saleOrderNo": 109,
+    "paymentMethod": "",
+    "lastInvoiceDate": null,
+    "actualWeight": 0
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 0,
+    "lastSellPrice": 0,
+    "saleOrderNo": 109,
+    "paymentMethod": "",
+    "lastInvoiceDate": null,
+    "actualWeight": 0
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 0,
+    "lastSellPrice": 0,
+    "saleOrderNo": 109,
+    "paymentMethod": "",
+    "lastInvoiceDate": null,
+    "actualWeight": 0
   }
 ]
