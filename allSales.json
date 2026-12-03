@@ -1,5 +1,44 @@
 [
   {
+    "date": "03/12/2026",
+    "orderNo": 107,
+    "client": "ويكادي",
+    "buyPrice": 0,
+    "sellPrice": 42800,
+    "buyPrice2": 0,
+    "sellPrice2": 0,
+    "buyTotal": 0.0,
+    "sellTotal": 4346768.0,
+    "actualWeight": 101.56,
+    "paymentMethod": ""
+  },
+  {
+    "date": "02/12/2026",
+    "orderNo": 106,
+    "client": "ويكادي",
+    "buyPrice": 0,
+    "sellPrice": 44000,
+    "buyPrice2": 0,
+    "sellPrice2": 0,
+    "buyTotal": 0.0,
+    "sellTotal": 2222000.0,
+    "actualWeight": 50.5,
+    "paymentMethod": ""
+  },
+  {
+    "date": "02/12/2026",
+    "orderNo": 104,
+    "client": "ويكادي",
+    "buyPrice": 0,
+    "sellPrice": 41800,
+    "buyPrice2": 0,
+    "sellPrice2": 0,
+    "buyTotal": 0.0,
+    "sellTotal": 4066513.0,
+    "actualWeight": 97.285,
+    "paymentMethod": ""
+  },
+  {
     "date": "30/11/2026",
     "orderNo": 105,
     "client": "الامين",
