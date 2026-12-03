@@ -3386,28 +3386,28 @@
   {
     "client": "ويكادي",
     "lastBuyPrice": 0,
-    "lastSellPrice": 0,
+    "lastSellPrice": 41800,
     "saleOrderNo": 109,
     "paymentMethod": "",
-    "lastInvoiceDate": null,
-    "actualWeight": 0
+    "lastInvoiceDate": "03/12/2026",
+    "actualWeight": 6.275
   },
   {
     "client": "ويكادي",
     "lastBuyPrice": 0,
-    "lastSellPrice": 0,
+    "lastSellPrice": 41800,
     "saleOrderNo": 109,
     "paymentMethod": "",
-    "lastInvoiceDate": null,
-    "actualWeight": 0
+    "lastInvoiceDate": "03/12/2026",
+    "actualWeight": 21.16
   },
   {
     "client": "ويكادي",
     "lastBuyPrice": 0,
-    "lastSellPrice": 0,
+    "lastSellPrice": 41800,
     "saleOrderNo": 109,
     "paymentMethod": "",
-    "lastInvoiceDate": null,
-    "actualWeight": 0
+    "lastInvoiceDate": "03/12/2026",
+    "actualWeight": 25.81
   }
 ]
