@@ -3409,5 +3409,32 @@
     "paymentMethod": "",
     "lastInvoiceDate": "03/12/2026",
     "actualWeight": 25.64
+  },
+  {
+    "client": "فالتور",
+    "lastBuyPrice": 0,
+    "lastSellPrice": 0,
+    "saleOrderNo": 110,
+    "paymentMethod": "",
+    "lastInvoiceDate": "04/12/2026",
+    "actualWeight": 11
+  },
+  {
+    "client": "فالتور",
+    "lastBuyPrice": 0,
+    "lastSellPrice": 0,
+    "saleOrderNo": 110,
+    "paymentMethod": "",
+    "lastInvoiceDate": "04/12/2026",
+    "actualWeight": 20
+  },
+  {
+    "client": "فالتور",
+    "lastBuyPrice": 0,
+    "lastSellPrice": 0,
+    "saleOrderNo": 110,
+    "paymentMethod": "",
+    "lastInvoiceDate": "04/12/2026",
+    "actualWeight": 42.04
   }
 ]
