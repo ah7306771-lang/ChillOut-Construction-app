@@ -20,14 +20,14 @@
     },
     {
       "client": "ويكادي",
-      "count": 3,
-      "amount": 10554606,
-      "avgDelay": 3.6666666666642413
+      "count": 4,
+      "amount": 12581070,
+      "avgDelay": 3.5
     }
   ],
   "grandTotal": {
-    "count": 19,
-    "amount": 21456141.734429825,
-    "avgDelay": 16.73684210525971
+    "count": 20,
+    "amount": 23482605.734429825,
+    "avgDelay": 16.05000000000291
   }
 }

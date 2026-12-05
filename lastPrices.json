@@ -3390,7 +3390,7 @@
     "saleOrderNo": 109,
     "paymentMethod": "",
     "lastInvoiceDate": "03/12/2026",
-    "actualWeight": 0
+    "actualWeight": 4.33
   },
   {
     "client": "ويكادي",
@@ -3399,7 +3399,7 @@
     "saleOrderNo": 109,
     "paymentMethod": "",
     "lastInvoiceDate": "03/12/2026",
-    "actualWeight": 0
+    "actualWeight": 18.51
   },
   {
     "client": "ويكادي",
@@ -3408,6 +3408,6 @@
     "saleOrderNo": 109,
     "paymentMethod": "",
     "lastInvoiceDate": "03/12/2026",
-    "actualWeight": 0
+    "actualWeight": 25.64
   }
 ]
