@@ -3265,5 +3265,176 @@
     "paymentMethod": "كاش 50% - 50%  اجل 30 يوم",
     "lastInvoiceDate": "30/11/2026",
     "actualWeight": 58.6
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 41250,
+    "lastSellPrice": 41800,
+    "saleOrderNo": 104,
+    "paymentMethod": "كاش 100 %",
+    "lastInvoiceDate": "02/12/2026",
+    "actualWeight": 4.78
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 41250,
+    "lastSellPrice": 41800,
+    "saleOrderNo": 104,
+    "paymentMethod": "",
+    "lastInvoiceDate": "02/12/2026",
+    "actualWeight": 6.275
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 41250,
+    "lastSellPrice": 41800,
+    "saleOrderNo": 104,
+    "paymentMethod": "",
+    "lastInvoiceDate": "02/12/2026",
+    "actualWeight": 9.91
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 41250,
+    "lastSellPrice": 41800,
+    "saleOrderNo": 104,
+    "paymentMethod": "",
+    "lastInvoiceDate": "02/12/2026",
+    "actualWeight": 34.82
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 41250,
+    "lastSellPrice": 41800,
+    "saleOrderNo": 104,
+    "paymentMethod": "",
+    "lastInvoiceDate": "02/12/2026",
+    "actualWeight": 25.71
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 41250,
+    "lastSellPrice": 41800,
+    "saleOrderNo": 104,
+    "paymentMethod": "",
+    "lastInvoiceDate": "02/12/2026",
+    "actualWeight": 15.69
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 43500,
+    "lastSellPrice": 44000,
+    "saleOrderNo": 106,
+    "paymentMethod": "كاش 100 %",
+    "lastInvoiceDate": "02/12/2026",
+    "actualWeight": 50.5
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 42500,
+    "lastSellPrice": 42800,
+    "saleOrderNo": 107,
+    "paymentMethod": "كاش 100 %",
+    "lastInvoiceDate": "03/12/2026",
+    "actualWeight": 2.14
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 42500,
+    "lastSellPrice": 42800,
+    "saleOrderNo": 107,
+    "paymentMethod": "",
+    "lastInvoiceDate": "03/12/2026",
+    "actualWeight": 31.9
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 42500,
+    "lastSellPrice": 42800,
+    "saleOrderNo": 107,
+    "paymentMethod": "",
+    "lastInvoiceDate": "03/12/2026",
+    "actualWeight": 13.94
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 42500,
+    "lastSellPrice": 42800,
+    "saleOrderNo": 107,
+    "paymentMethod": "",
+    "lastInvoiceDate": "03/12/2026",
+    "actualWeight": 23.74
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 42500,
+    "lastSellPrice": 42800,
+    "saleOrderNo": 107,
+    "paymentMethod": "",
+    "lastInvoiceDate": "03/12/2026",
+    "actualWeight": 9.74
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 42500,
+    "lastSellPrice": 42800,
+    "saleOrderNo": 107,
+    "paymentMethod": "",
+    "lastInvoiceDate": "03/12/2026",
+    "actualWeight": 20.1
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 41250,
+    "lastSellPrice": 41800,
+    "saleOrderNo": 109,
+    "paymentMethod": "كاش 100 %",
+    "lastInvoiceDate": "03/12/2026",
+    "actualWeight": 4.33
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 41250,
+    "lastSellPrice": 41800,
+    "saleOrderNo": 109,
+    "paymentMethod": "",
+    "lastInvoiceDate": "03/12/2026",
+    "actualWeight": 18.51
+  },
+  {
+    "client": "ويكادي",
+    "lastBuyPrice": 41250,
+    "lastSellPrice": 41800,
+    "saleOrderNo": 109,
+    "paymentMethod": "",
+    "lastInvoiceDate": "03/12/2026",
+    "actualWeight": 25.64
+  },
+  {
+    "client": "فالتور",
+    "lastBuyPrice": 40130,
+    "lastSellPrice": 40330,
+    "saleOrderNo": 110,
+    "paymentMethod": "كاش 100 %",
+    "lastInvoiceDate": "04/12/2026",
+    "actualWeight": 11
+  },
+  {
+    "client": "فالتور",
+    "lastBuyPrice": 38180,
+    "lastSellPrice": 38380,
+    "saleOrderNo": 110,
+    "paymentMethod": "",
+    "lastInvoiceDate": "04/12/2026",
+    "actualWeight": 20
+  },
+  {
+    "client": "فالتور",
+    "lastBuyPrice": 38180,
+    "lastSellPrice": 38380,
+    "saleOrderNo": 110,
+    "paymentMethod": "",
+    "lastInvoiceDate": "04/12/2026",
+    "actualWeight": 42.04
   }
 ]
