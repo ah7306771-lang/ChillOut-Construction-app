@@ -14,20 +14,20 @@
     },
     {
       "client": "فالتور",
-      "count": 5,
-      "amount": 6095934.934429824,
-      "avgDelay": 21.400000000001455
+      "count": 6,
+      "amount": 8895881.843201755,
+      "avgDelay": 18.5
     },
     {
       "client": "ويكادي",
-      "count": 1,
-      "amount": 1688505,
-      "avgDelay": 11
+      "count": 4,
+      "amount": 12581070,
+      "avgDelay": 5.5
     }
   ],
   "grandTotal": {
-    "count": 19,
-    "amount": 15619928.234429821,
-    "avgDelay": 18.5263157894733
+    "count": 23,
+    "amount": 29312440.143201753,
+    "avgDelay": 15.95652173912822
   }
 }

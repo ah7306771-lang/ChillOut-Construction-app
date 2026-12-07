@@ -3208,7 +3208,7 @@
     "lastBuyPrice": 43800,
     "lastSellPrice": 44300,
     "saleOrderNo": 101,
-    "paymentMethod": "",
+    "paymentMethod": "اجل 15 يوم",
     "lastInvoiceDate": "24/11/2026",
     "actualWeight": 21.105
   },
@@ -3244,7 +3244,7 @@
     "lastBuyPrice": 2900,
     "lastSellPrice": 2900,
     "saleOrderNo": 102,
-    "paymentMethod": "",
+    "paymentMethod": "كاش 100 %",
     "lastInvoiceDate": "23/11/2026",
     "actualWeight": 11
   },
@@ -3253,7 +3253,7 @@
     "lastBuyPrice": 2900,
     "lastSellPrice": 2900,
     "saleOrderNo": 103,
-    "paymentMethod": "",
+    "paymentMethod": "كاش 100 %",
     "lastInvoiceDate": "25/11/2026",
     "actualWeight": 12
   },
@@ -3262,116 +3262,8 @@
     "lastBuyPrice": 40800,
     "lastSellPrice": 43500,
     "saleOrderNo": 105,
-    "paymentMethod": "",
+    "paymentMethod": "كاش 50% - 50%  اجل 30 يوم",
     "lastInvoiceDate": "30/11/2026",
     "actualWeight": 58.6
-  },
-  {
-    "client": "ويكادي",
-    "lastBuyPrice": 0,
-    "lastSellPrice": 0,
-    "saleOrderNo": 104,
-    "paymentMethod": "",
-    "lastInvoiceDate": null,
-    "actualWeight": 0
-  },
-  {
-    "client": "ويكادي",
-    "lastBuyPrice": 0,
-    "lastSellPrice": 0,
-    "saleOrderNo": 104,
-    "paymentMethod": "",
-    "lastInvoiceDate": null,
-    "actualWeight": 0
-  },
-  {
-    "client": "ويكادي",
-    "lastBuyPrice": 0,
-    "lastSellPrice": 0,
-    "saleOrderNo": 104,
-    "paymentMethod": "",
-    "lastInvoiceDate": null,
-    "actualWeight": 0
-  },
-  {
-    "client": "ويكادي",
-    "lastBuyPrice": 0,
-    "lastSellPrice": 0,
-    "saleOrderNo": 104,
-    "paymentMethod": "",
-    "lastInvoiceDate": null,
-    "actualWeight": 0
-  },
-  {
-    "client": "ويكادي",
-    "lastBuyPrice": 0,
-    "lastSellPrice": 0,
-    "saleOrderNo": 104,
-    "paymentMethod": "",
-    "lastInvoiceDate": null,
-    "actualWeight": 0
-  },
-  {
-    "client": "ويكادي",
-    "lastBuyPrice": 0,
-    "lastSellPrice": 0,
-    "saleOrderNo": 106,
-    "paymentMethod": "",
-    "lastInvoiceDate": null,
-    "actualWeight": 50.5
-  },
-  {
-    "client": "ويكادي",
-    "lastBuyPrice": 0,
-    "lastSellPrice": 0,
-    "saleOrderNo": 107,
-    "paymentMethod": "",
-    "lastInvoiceDate": null,
-    "actualWeight": 0
-  },
-  {
-    "client": "ويكادي",
-    "lastBuyPrice": 0,
-    "lastSellPrice": 0,
-    "saleOrderNo": 107,
-    "paymentMethod": "",
-    "lastInvoiceDate": null,
-    "actualWeight": 31.9
-  },
-  {
-    "client": "ويكادي",
-    "lastBuyPrice": 0,
-    "lastSellPrice": 0,
-    "saleOrderNo": 107,
-    "paymentMethod": "",
-    "lastInvoiceDate": null,
-    "actualWeight": 0
-  },
-  {
-    "client": "ويكادي",
-    "lastBuyPrice": 0,
-    "lastSellPrice": 0,
-    "saleOrderNo": 107,
-    "paymentMethod": "",
-    "lastInvoiceDate": null,
-    "actualWeight": 0
-  },
-  {
-    "client": "ويكادي",
-    "lastBuyPrice": 0,
-    "lastSellPrice": 0,
-    "saleOrderNo": 107,
-    "paymentMethod": "",
-    "lastInvoiceDate": null,
-    "actualWeight": 0
-  },
-  {
-    "client": "ويكادي",
-    "lastBuyPrice": 0,
-    "lastSellPrice": 0,
-    "saleOrderNo": 107,
-    "paymentMethod": "",
-    "lastInvoiceDate": null,
-    "actualWeight": 20.1
   }
 ]
