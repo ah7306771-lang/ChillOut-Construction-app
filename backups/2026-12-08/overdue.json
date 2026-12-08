@@ -1,0 +1,33 @@
+{
+  "rows": [
+    {
+      "client": "اشرف حفناوي",
+      "count": 8,
+      "amount": 3132798.8,
+      "avgDelay": 25
+    },
+    {
+      "client": "الامين",
+      "count": 3,
+      "amount": 3202689.5,
+      "avgDelay": 2
+    },
+    {
+      "client": "فالتور",
+      "count": 6,
+      "amount": 8895881.843201755,
+      "avgDelay": 18.5
+    },
+    {
+      "client": "ويكادي",
+      "count": 4,
+      "amount": 12581070,
+      "avgDelay": 5.5
+    }
+  ],
+  "grandTotal": {
+    "count": 21,
+    "amount": 27812440.143201753,
+    "avgDelay": 16.142857142855064
+  }
+}
