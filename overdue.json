@@ -4,30 +4,30 @@
       "client": "اشرف حفناوي",
       "count": 8,
       "amount": 3132798.8,
-      "avgDelay": 26
+      "avgDelay": 27
     },
     {
       "client": "الامين",
       "count": 2,
       "amount": 1802689.5,
-      "avgDelay": 2
+      "avgDelay": 3
     },
     {
       "client": "فالتور",
       "count": 1,
       "amount": 3395881.1157894735,
-      "avgDelay": 16
+      "avgDelay": 17
     },
     {
       "client": "ويكادي",
-      "count": 3,
-      "amount": 7666070,
-      "avgDelay": 6.333333333335759
+      "count": 4,
+      "amount": 15928241.5,
+      "avgDelay": 5.75
     }
   ],
   "grandTotal": {
-    "count": 14,
-    "amount": 15997439.415789474,
-    "avgDelay": 17.642857142855064
+    "count": 15,
+    "amount": 24259610.915789474,
+    "avgDelay": 17.46666666666715
   }
 }
