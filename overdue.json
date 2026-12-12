@@ -8,9 +8,9 @@
     },
     {
       "client": "الامين",
-      "count": 2,
-      "amount": 1802689.5,
-      "avgDelay": 6
+      "count": 4,
+      "amount": 2168189.5,
+      "avgDelay": 3.75
     },
     {
       "client": "فالتور",
@@ -26,8 +26,8 @@
     }
   ],
   "grandTotal": {
-    "count": 18,
-    "amount": 35469418.49078947,
-    "avgDelay": 13.111111111109494
+    "count": 20,
+    "amount": 35834918.49078947,
+    "avgDelay": 11.94999999999709
   }
 }
