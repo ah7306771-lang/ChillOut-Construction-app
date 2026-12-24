@@ -1534,7 +1534,7 @@
   .emp-card-head-title{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;}
   .emp-badge{font-size:11.5px;font-weight:800;color:var(--steel);background:#fff0e0;border:1px solid var(--panel-line);border-radius:20px;padding:3px 12px;}
   .emp-badge.new{color:var(--ok);background:#e9f7ef;border-color:#bfe3cd;}
-  .emp-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+  .emp-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
   .emp-act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 2px 8px;border:1px solid var(--panel-line);background:#fff8f2;border-radius:12px;font-family:'Cairo',sans-serif;font-size:11.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:transform .1s ease, background .15s ease;}
   .emp-act svg{width:22px;height:22px;}
   .emp-act:hover{background:#ffe9d6;}
@@ -3369,6 +3369,7 @@ body.cg-compact .wa-float-btn{display:none !important}
 
       <div class="emp-actions">
         <button type="button" class="emp-act edit" id="editEmpBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg><span>تعديل</span></button>
+        <button type="button" class="emp-act edit" id="renameEmpBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg><span>تغيير الاسم</span></button>
         <button type="button" class="emp-act del" id="deleteEmpBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg><span>حذف</span></button>
         <button type="button" class="emp-act notify" id="salarySendBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg><span>إشعار الراتب</span></button>
       </div>
@@ -7933,6 +7934,22 @@ window.safeFileName = function(str){
         .then(function(r){ return r.ok ? r.json() : []; })
         .then(function(rows){
           var added = false;
+          // Supabase هو المصدر الأساسي للأسماء: لو اتغيّر اسم موظف (أو اتشال) هناك،
+          // نشيل الاسم القديم اللي لسه جاي من الشيت/الملف الجاهز، ونضيف الاسم الجديد تحت.
+          var sbNames_ = {};
+          (rows || []).forEach(function(e){ if (e && e.name && e.password) sbNames_[e.name] = true; });
+          if (Object.keys(sbNames_).length) {
+            var kept_ = ATTENDANCE_EMPLOYEES.filter(function(n){ return sbNames_[n]; });
+            if (kept_.length !== ATTENDANCE_EMPLOYEES.length) {
+              ATTENDANCE_EMPLOYEES.filter(function(n){ return !sbNames_[n]; }).forEach(function(n){
+                delete ATTENDANCE_PASSWORDS[n];
+                delete EMPLOYEE_HIDDEN_ICONS_[n];
+                delete EMPLOYEE_BIRTHDAYS_[n];
+              });
+              ATTENDANCE_EMPLOYEES = kept_;
+              added = true;
+            }
+          }
           (rows || []).forEach(function(e){
             if (!e || !e.name || !e.password) return;
             if (ATTENDANCE_EMPLOYEES.indexOf(e.name) > -1) {
@@ -7946,7 +7963,20 @@ window.safeFileName = function(str){
             EMPLOYEE_BIRTHDAYS_[e.name] = e.birthday || '';
             added = true;
           });
-          if (added) applyIconVisibility_();
+          // جلسة موظف محفوظة على الجهاز بالاسم القديم: نحدّثها للاسم الجديد عن طريق الرقم السري
+          try {
+            if (isEmployeeSession && currentSessionEmployeeName && !sbNames_[currentSessionEmployeeName] && Object.keys(sbNames_).length) {
+              var pinNow_ = localStorage.getItem(CREDS_PASS_KEY);
+              var newNm_ = pinNow_ ? findEmployeeByPin_(String(pinNow_)) : null;
+              if (newNm_) {
+                currentSessionEmployeeName = newNm_;
+                localStorage.setItem(ROLE_EMP_NAME_KEY, newNm_);
+                if (localStorage.getItem(CREDS_USER_KEY) === pinNow_) { /* اليوزر هو الرقم السري نفسه */ }
+                added = true;
+              }
+            }
+          } catch (e2) {}
+          if (added) { applyIconVisibility_(); try { renderAttendanceList(); } catch (e3) {} }
         })
         .catch(function(){})
         .then(done);
@@ -7962,8 +7992,10 @@ window.safeFileName = function(str){
       var pw = {};
       var hidden = {};
       var birthdays = {};
+      var tomb_ = deletedEmpsMap_();
       list.forEach(function(emp){
         if (!emp || !emp.name || !emp.pass) return;
+        if (tomb_[emp.name]) return; // اتحذف لتوّه والملف الجاهز لسه قديم
         names.push(emp.name);
         pw[emp.name] = emp.pass;
         // قاعدة ثابتة: Supabase هو المصدر الوحيد لصلاحيات الموظفين.
@@ -10300,10 +10332,15 @@ window.safeFileName = function(str){
   // بسيط بـ <select>. بيتناديه من openMySalaryFlow_ لما مافيش اسم موظف.
   function pickEmployeeForSalaryView_(cb){
     if (!ATTENDANCE_SCRIPT_URL) { cb && cb(null); return; }
-    fetch(ATTENDANCE_SCRIPT_URL + '?action=employeesList').then(function(r){ return r.json(); }).then(function(res){
+    Promise.all([
+      fetch(ATTENDANCE_SCRIPT_URL + '?action=employeesList').then(function(r){ return r.json(); }),
+      new Promise(function(r2){ sbActiveNames_(r2); })
+    ]).then(function(pair){
+      var res = pair[0], sbMap = pair[1];
       var names = (res && res.employees ? res.employees : (res && res.ok && res.list ? res.list : []))
         .map(function(e){ return typeof e === 'string' ? e : (e && (e.name || e.Name || e.اسم)); })
         .filter(Boolean);
+      if (sbMap) names = names.filter(function(n){ return sbMap[n]; });
       if (!names.length) { alert('تعذّر تحميل قائمة الموظفين'); cb && cb(null); return; }
       showEmployeePicker_(names, cb);
     }).catch(function(){ alert('تعذّر الاتصال بالسيرفر'); cb && cb(null); });
@@ -10977,13 +11014,30 @@ window.safeFileName = function(str){
     if (sel.options.length && ATTENDANCE_EMPLOYEES.indexOf(prevSelected) > -1) sel.value = prevSelected;
   }
 
+  // أسماء الموظفين النشطين من Supabase (المرجع الأساسي). بترجع null لو فشل التحميل
+  // عشان الشاشات ترجع لقايمة الشيت زي الأول. بتستخدم لتصفية أي اسم قديم لسه فاضل في الشيت.
+  function sbActiveNames_(cb){
+    fetch(SUPABASE_URL + '/rest/v1/employees?active=eq.true&select=name', { headers: sbHeaders(), cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(rows){
+        if (!rows || !rows.length) { cb(null); return; }
+        var m = {}; rows.forEach(function(e){ if (e && e.name) m[e.name] = true; });
+        cb(m);
+      }).catch(function(){ cb(null); });
+  }
+
   function loadEmployeeManageList_(){
     var list = document.getElementById('employeeManageList');
     if (!list) return;
     list.innerHTML = '<div class="dash-table-empty-cell" style="display:block;padding:10px 0;">جارِ التحميل...</div>';
-    fetch(ATTENDANCE_SCRIPT_URL + '?action=employeesList').then(function(r){ return r.json(); }).then(function(data){
+    Promise.all([
+      fetch(ATTENDANCE_SCRIPT_URL + '?action=employeesList').then(function(r){ return r.json(); }),
+      new Promise(function(res){ sbActiveNames_(res); })
+    ]).then(function(pair){
+      var data = pair[0], sbMap = pair[1];
       list.innerHTML = '';
       var employees = (data && data.ok && data.employees) ? data.employees : [];
+      if (sbMap) employees = employees.filter(function(e){ return e && sbMap[e.name]; });
       if (!employees.length) {
         list.innerHTML = '<div class="dash-table-empty-cell" style="display:block;padding:10px 0;">مفيش موظفين مسجلين لسه.</div>';
         return;
@@ -11005,24 +11059,12 @@ window.safeFileName = function(str){
         delBtn.type = 'button';
         delBtn.className = 'btn btn-secondary';
         delBtn.textContent = '🗑 حذف';
-        delBtn.addEventListener('click', function(){
+        delBtn.addEventListener('click', async function(){
           if (!confirm('متأكد إنك عايز تحذف "' + emp.name + '"؟ مش هيقدر يسجل حضور أو انصراف بعد كده.')) return;
           delBtn.disabled = true;
-          var url = ATTENDANCE_SCRIPT_URL + '?action=employeeDelete'
-            + '&adminPass=' + encodeURIComponent(EMPLOYEE_MANAGE_PASSWORD)
-            + '&name=' + encodeURIComponent(emp.name);
-          fetch(url).then(function(r){ return r.json(); }).then(function(data){
-            if (data && data.ok) {
-              setEmployeeManageStatus_('تم حذف ' + emp.name + ' ✓');
-              refreshEverythingAfterEmployeeChange_();
-            } else {
-              delBtn.disabled = false;
-              setEmployeeManageStatus_((data && data.error) || 'تعذّر الحذف.', true);
-            }
-          }).catch(function(){
-            delBtn.disabled = false;
-            setEmployeeManageStatus_('تعذّر الاتصال بالسيرفر.', true);
-          });
+          var r = await deleteEmployeeEverywhere_(emp.name);
+          delBtn.disabled = false;
+          reportEmployeeDelete_(emp.name, r);
         });
 
         row.appendChild(nameEl);
@@ -11129,6 +11171,7 @@ window.safeFileName = function(str){
     b = document.getElementById('newEmpBtn');  if (b) b.disabled = (mode === 'new');
     b = document.getElementById('editEmpBtn'); if (b) b.disabled = (mode !== 'view' || !hasSel);
     b = document.getElementById('deleteEmpBtn'); if (b) b.disabled = (mode !== 'view' || !hasSel);
+    b = document.getElementById('renameEmpBtn'); if (b) b.disabled = (mode !== 'view' || !hasSel);
     b = document.getElementById('salarySendBtn'); if (b) b.disabled = (mode !== 'view' || !hasSel);
 
     // كارت البيانات يبان لما يكون في موظف مختار أو المستخدم في وضع "سجل جديد"،
@@ -11389,37 +11432,174 @@ window.safeFileName = function(str){
     showScreen('employee-hub');
   });
 
+  // زرار تغيير اسم الموظف: بيغيّر الاسم في employees وكل الجداول اللي بتربط بالاسم
+  // (حضور، طلبات، مواعيد رسمية، صلاحيات الأيقونات، العهد، الخزنة، إشعارات)، وبيحدّث نسخة الشيت.
+  document.getElementById('renameEmpBtn').addEventListener('click', async function(){
+    var sel = document.getElementById('empPassSelect');
+    var oldName = sel ? sel.value : '';
+    if (!oldName) { setEmployeeManageStatus_('اختر الموظف الأول.', true); return; }
+    var input = prompt('الاسم الجديد للموظف "' + oldName + '":', oldName);
+    if (input === null) return;
+    var newName = String(input).replace(/\s+/g, ' ').trim();
+    if (!newName || newName === oldName) return;
+    if (ATTENDANCE_EMPLOYEES.indexOf(newName) > -1) { setEmployeeManageStatus_('الاسم ده مستخدم لموظف تاني.', true); return; }
+    if (!confirm('تغيير الاسم من "' + oldName + '" إلى "' + newName + '"؟\nهيتغيّر في كل السجلات (الحضور والطلبات والعهدة...).')) return;
+
+    var btn = this; btn.disabled = true;
+    setEmployeeManageStatus_('جارٍ تغيير الاسم…');
+    var oq = encodeURIComponent(oldName);
+    function patch_(table, col){
+      var body = {}; body[col] = newName;
+      return fetch(SUPABASE_URL + '/rest/v1/' + table + '?' + col + '=eq.' + oq, {
+        method: 'PATCH', headers: sbHeaders({ 'Prefer': 'return=minimal' }), body: JSON.stringify(body)
+      }).then(function(r){ return r.ok; }).catch(function(){ return false; });
+    }
+
+    // 1) الأساس: جدول الموظفين. لو فشل نوقف ومنلمسش حاجة تانية.
+    var okMain = await patch_('employees', 'name');
+    if (!okMain) { btn.disabled = false; setEmployeeManageStatus_('تعذّر تغيير الاسم في قاعدة البيانات (ممكن الاسم مستخدم). حاول تاني.', true); return; }
+
+    // 2) باقي الجداول
+    var jobs = [
+      ['attendance', 'name'], ['requests', 'name'], ['official_times', 'name'],
+      ['employee_icons', 'name'], ['push_tokens', 'employee'],
+      ['custody_entries', 'employee'], ['vault_viewers', 'owner']
+    ];
+    var results = await Promise.all(jobs.map(function(j){ return patch_(j[0], j[1]); }));
+    var failed = [];
+    results.forEach(function(ok, i){ if (!ok) failed.push(jobs[i][0]); });
+
+    // 3) أسماء المشاهدين في صلاحيات الخزن (عمود viewers نص مفصول بفواصل)
+    try {
+      var rv = await fetch(SUPABASE_URL + '/rest/v1/vault_viewers?select=owner,viewers', { headers: sbHeaders() });
+      if (rv.ok) {
+        var vrows = await rv.json();
+        await Promise.all((vrows || []).map(function(r){
+          var parts = String(r.viewers || '').split(',').map(function(x){ return x.trim(); }).filter(Boolean);
+          if (parts.indexOf(oldName) < 0) return null;
+          var nv = parts.map(function(x){ return x === oldName ? newName : x; }).join(',');
+          return fetch(SUPABASE_URL + '/rest/v1/vault_viewers?owner=eq.' + encodeURIComponent(r.owner), {
+            method: 'PATCH', headers: sbHeaders({ 'Prefer': 'return=minimal' }), body: JSON.stringify({ viewers: nv })
+          }).catch(function(){});
+        }));
+      }
+    } catch (e) {}
+
+    // 4) قايمة "غير ملزم بالحضور"
+    try {
+      if (typeof ATTENDANCE_EXEMPT_ !== 'undefined' && ATTENDANCE_EXEMPT_[oldName]) {
+        delete ATTENDANCE_EXEMPT_[oldName]; ATTENDANCE_EXEMPT_[newName] = true;
+        await fetch(SUPABASE_URL + '/rest/v1/app_settings?on_conflict=key', {
+          method: 'POST', headers: sbHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+          body: JSON.stringify([{ key: 'attendanceExempt', value: JSON.stringify(Object.keys(ATTENDANCE_EXEMPT_)) }])
+        });
+      }
+    } catch (e) {}
+
+    // 5) نسخة الشيت: إضافة بالاسم الجديد وحذف القديم (فشلها مش بيلغي التغيير)
+    try {
+      if (ATTENDANCE_SCRIPT_URL) {
+        var pw = ATTENDANCE_PASSWORDS[oldName] || '';
+        var bd = (EMPLOYEE_BIRTHDAYS_ && EMPLOYEE_BIRTHDAYS_[oldName]) || '';
+        await fetch(ATTENDANCE_SCRIPT_URL + '?action=employeeSave&adminPass=' + encodeURIComponent(EMPLOYEE_MANAGE_PASSWORD)
+          + '&name=' + encodeURIComponent(newName) + '&pass=' + encodeURIComponent(pw) + '&birthday=' + encodeURIComponent(bd)).then(function(r){ return r.json(); }).catch(function(){});
+        var delRes = await fetch(ATTENDANCE_SCRIPT_URL + '?action=employeeDelete&adminPass=' + encodeURIComponent(EMPLOYEE_MANAGE_PASSWORD)
+          + '&name=' + oq).then(function(r){ return r.json(); }).catch(function(){ return null; });
+        if (!delRes || delRes.ok === false) failed.push('الشيت (الاسم القديم لسه فيه، امسحه يدويًا)');
+      }
+    } catch (e) {}
+
+    // 6) تحديث الحالة المحلية والشاشات
+    try {
+      var i0 = ATTENDANCE_EMPLOYEES.indexOf(oldName);
+      if (i0 > -1) ATTENDANCE_EMPLOYEES[i0] = newName;
+      ATTENDANCE_PASSWORDS[newName] = ATTENDANCE_PASSWORDS[oldName]; delete ATTENDANCE_PASSWORDS[oldName];
+      if (EMPLOYEE_HIDDEN_ICONS_[oldName]) { EMPLOYEE_HIDDEN_ICONS_[newName] = EMPLOYEE_HIDDEN_ICONS_[oldName]; delete EMPLOYEE_HIDDEN_ICONS_[oldName]; }
+      if (EMPLOYEE_BIRTHDAYS_[oldName] !== undefined) { EMPLOYEE_BIRTHDAYS_[newName] = EMPLOYEE_BIRTHDAYS_[oldName]; delete EMPLOYEE_BIRTHDAYS_[oldName]; }
+      if (SB_ICONS_MAP_ && SB_ICONS_MAP_[oldName]) { SB_ICONS_MAP_[newName] = SB_ICONS_MAP_[oldName]; delete SB_ICONS_MAP_[oldName]; }
+    } catch (e) {}
+    empPendingSelect_ = newName;
+    btn.disabled = false;
+    setEmployeeManageStatus_(failed.length
+      ? 'تم تغيير الاسم إلى "' + newName + '" ✓ — بس الجداول دي ماتعدّلتش: ' + failed.join('، ')
+      : 'تم تغيير الاسم إلى "' + newName + '" ✓', failed.length > 0);
+    refreshEverythingAfterEmployeeChange_();
+  });
+
   // زرار حذف الموظف المختار من القايمة المنسدلة (بدل قايمة الحذف القديمة).
-  document.getElementById('deleteEmpBtn').addEventListener('click', function(){
+  // حذف موظف من كل المصادر مع التأكد الفعلي: Supabase هو المرجع، والشيت نسخة.
+  // قبل كده كان بيقول "تم الحذف" لو أي نداء رجع OK حتى لو ماحذفش صف.
+  var DELETED_EMPS_KEY_ = 'tafweedDeletedEmps_v1';
+  function deletedEmpsMap_(){
+    var m = {}, now = Date.now();
+    try {
+      var o = JSON.parse(localStorage.getItem(DELETED_EMPS_KEY_) || '{}') || {};
+      Object.keys(o).forEach(function(n){ if (now - o[n] < 3600000) m[n] = o[n]; });
+    } catch (e) {}
+    return m;
+  }
+  function markEmpDeleted_(name){
+    var m = deletedEmpsMap_(); m[name] = Date.now();
+    try { localStorage.setItem(DELETED_EMPS_KEY_, JSON.stringify(m)); } catch (e) {}
+  }
+  async function deleteEmployeeEverywhere_(name){
+    var enc = encodeURIComponent(name);
+    var base = SUPABASE_URL + '/rest/v1/employees?name=eq.' + enc;
+    // 1) حذف فعلي
+    try { await fetch(base, { method: 'DELETE', headers: sbHeaders({ 'Prefer': 'return=minimal' }) }); } catch (e) {}
+    // 2) تحقق: لو لسه موجود نشط، نعمل إلغاء تفعيل (التطبيق بيقرا النشطين بس)
+    async function stillActive_(){
+      try {
+        var r = await fetch(base + '&select=name,active', { headers: sbHeaders(), cache: 'no-store' });
+        if (!r.ok) return null;
+        var rows = await r.json();
+        return (rows || []).some(function(x){ return x.active !== false; });
+      } catch (e) { return null; }
+    }
+    var still = await stillActive_();
+    if (still) {
+      try { await fetch(base, { method: 'PATCH', headers: sbHeaders({ 'Prefer': 'return=minimal' }), body: JSON.stringify({ active: false }) }); } catch (e) {}
+      still = await stillActive_();
+    }
+    var sbOk = (still === false);
+    // 3) نسخة الشيت
+    var gsOk = false;
+    if (ATTENDANCE_SCRIPT_URL) {
+      try {
+        var res = await fetch(ATTENDANCE_SCRIPT_URL + '?action=employeeDelete&adminPass=' + encodeURIComponent(EMPLOYEE_MANAGE_PASSWORD) + '&name=' + enc).then(function(r){ return r.json(); });
+        gsOk = !!(res && res.ok === true);
+      } catch (e) {}
+    }
+    if (sbOk) markEmpDeleted_(name);
+    return { sb: sbOk, gs: gsOk, unknown: (still === null) };
+  }
+  function reportEmployeeDelete_(name, r){
+    if (r.sb) {
+      setEmployeeManageStatus_('تم حذف ' + name + ' ✓' + (r.gs ? '' : ' (من قاعدة البيانات — امسحه من الشيت يدويًا)'), !r.gs);
+    } else if (r.gs) {
+      setEmployeeManageStatus_('اتحذف من الشيت بس، لكن فضل في قاعدة البيانات. تأكد من صلاحية الحذف (RLS) على جدول employees في Supabase.', true);
+    } else {
+      setEmployeeManageStatus_('ماتحذفش — اتأكد من صلاحيات الحذف على جدول employees في Supabase.', true);
+    }
+    // نشيله محليًا فورًا
+    if (r.sb) {
+      var i = ATTENDANCE_EMPLOYEES.indexOf(name);
+      if (i > -1) ATTENDANCE_EMPLOYEES.splice(i, 1);
+      delete ATTENDANCE_PASSWORDS[name];
+    }
+    refreshEverythingAfterEmployeeChange_();
+  }
+  document.getElementById('deleteEmpBtn').addEventListener('click', async function(){
     var sel = document.getElementById('empPassSelect');
     var name = sel ? sel.value : '';
     if (!name) { setEmployeeManageStatus_('اختر الموظف الأول.', true); return; }
     if (!confirm('متأكد إنك عايز تحذف "' + name + '"؟ مش هيقدر يسجل حضور أو انصراف بعد كده.')) return;
     var btn = document.getElementById('deleteEmpBtn');
     btn.disabled = true;
-    // نمسح من Supabase مباشرة + Apps Script في نفس الوقت (backup للشيت)
-    var sbUrl = SUPABASE_URL + '/rest/v1/employees?name=eq.' + encodeURIComponent(name);
-    var supabasePromise = fetch(sbUrl, {
-      method: 'DELETE',
-      headers: sbHeaders({ 'Prefer': 'return=minimal' })
-    }).then(function(r){ return r.ok; }).catch(function(){ return false; });
-
-    var scriptUrl = ATTENDANCE_SCRIPT_URL + '?action=employeeDelete'
-      + '&adminPass=' + encodeURIComponent(EMPLOYEE_MANAGE_PASSWORD)
-      + '&name=' + encodeURIComponent(name);
-    var scriptPromise = fetch(scriptUrl).then(function(r){ return r.json(); }).catch(function(){ return { ok: false }; });
-
-    Promise.all([supabasePromise, scriptPromise]).then(function(results){
-      btn.disabled = false;
-      var sbOk = results[0], gsOk = results[1] && results[1].ok !== false;
-      if (sbOk || gsOk) {
-        setEmployeeManageStatus_('تم حذف ' + name + ' ✓');
-        refreshEverythingAfterEmployeeChange_();
-      } else {
-        var err = (results[1] && results[1].error) || 'تعذّر الحذف.';
-        setEmployeeManageStatus_(err, true);
-      }
-    });
+    setEmployeeManageStatus_('جارٍ الحذف…');
+    var r = await deleteEmployeeEverywhere_(name);
+    btn.disabled = false;
+    reportEmployeeDelete_(name, r);
   });
 
   // ---------------- لائحة الحضور والانصراف (ميعاد كل موظف الرسمي) ----------------
