@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "date": "2026-12-24",
-  "updatedAt": "2026-12-24T20:03:05.027921+00:00",
+  "date": "2026-12-25",
+  "updatedAt": "2026-12-25T00:09:41.187757+00:00",
   "absent": [
     "أحمد مفرح",
     "محمود كارم",
@@ -17,34 +17,7 @@
   ],
   "late": [],
   "dashboardRows": [],
-  "dashboardRequestRows": [
-    {
-      "id": "my1nmktk-a7n1bm",
-      "name": "مني محمد",
-      "type": "إجازة",
-      "date": "2026-12-24",
-      "from": "",
-      "to": "",
-      "reason": "[عارضة]",
-      "status": "موافق",
-      "submittedAt": "2026-12-24T14:26:00.000Z",
-      "leaveFrom": "2026-12-24",
-      "leaveTo": "2026-12-24"
-    },
-    {
-      "id": "my0mi4ec-22j8q8",
-      "name": "أحمد مفرح",
-      "type": "إجازة",
-      "date": "2026-12-24",
-      "from": "",
-      "to": "",
-      "reason": "[عارضة] ظروف شخصية",
-      "status": "موافق",
-      "submittedAt": "2026-12-23T21:06:46.000Z",
-      "leaveFrom": "2026-12-24",
-      "leaveTo": "2026-12-24"
-    }
-  ],
+  "dashboardRequestRows": [],
   "dashboardOfficialOut": {
     "أحمد مفرح": "16:00",
     "بكر": "16:00",
