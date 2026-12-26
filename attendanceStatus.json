@@ -1,7 +1,7 @@
 {
   "ok": true,
   "date": "2026-12-26",
-  "updatedAt": "2026-12-26T10:30:20.360819+00:00",
+  "updatedAt": "2026-12-26T16:37:42.487740+00:00",
   "absent": [
     "محمود كارم",
     "سيد كارم",
@@ -47,9 +47,33 @@
       "lng": "30.9833206",
       "map": "https://maps.google.com/?q=30.0077512,30.9833206",
       "device": ""
+    },
+    {
+      "name": "مني محمد",
+      "type": "انصراف",
+      "date": "2026-12-26",
+      "time": "16:01:51",
+      "lat": "30.0079273",
+      "lng": "",
+      "map": "https://maps.google.com/?q=30.0079273,30.9834193",
+      "device": ""
     }
   ],
-  "dashboardRequestRows": [],
+  "dashboardRequestRows": [
+    {
+      "id": "my4ivy4w-ey7lco",
+      "name": "صبري يحي",
+      "type": "إجازة",
+      "date": "2026-12-26",
+      "from": "",
+      "to": "",
+      "reason": "[مرضي]",
+      "status": "موافق",
+      "submittedAt": "2026-12-26T14:36:37.000Z",
+      "leaveFrom": "2026-12-26",
+      "leaveTo": "2026-12-26"
+    }
+  ],
   "dashboardOfficialOut": {
     "أحمد مفرح": "16:00",
     "بكر": "16:00",
